@@ -1,0 +1,33 @@
+name: Monitor Babbo Natale
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: monitor
+  cancel-in-progress: false
+
+jobs:
+  controlla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Esegui controllo
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT: ${{ secrets.TG_CHAT }}
+        run: python3 monitor.py
+
+      - name: Salva stato
+        run: |
+          git config user.name "monitor"
+          git config user.email "monitor@example.com"
+          git add stato.json
+          git diff --staged --quiet || (git commit -m "stato" && git push)
