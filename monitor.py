@@ -16,7 +16,6 @@ from concurrent.futures import ThreadPoolExecutor
 # senza problemi (l'errore resta scritto nel log di GitHub).
 SITI = [
     "https://vividigital.it",
-    "https://percorso.vividigital.it",
     "https://matchedbetting.vividigital.it",
     "https://matchbetting.vividigital.it",
 ]
